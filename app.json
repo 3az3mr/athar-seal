@@ -1,0 +1,46 @@
+{
+  "expo": {
+    "name": "أثَر مختوم — Athar Seal",
+    "slug": "athar-seal",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "scheme": "atharseal",
+    "extra": {
+      "supportsRTL": true
+    },
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "app.atharseal.mobile",
+      "infoPlist": {
+        "NSCameraUsageDescription": "التقاط صور حيّة مختومة بدون رفع من المعرض لإثبات الحقيقة في الموقع.",
+        "NSMicrophoneUsageDescription": "تسجيل ملاحظات صوتية حيّة مرتبطة بالمكان.",
+        "NSLocationWhenInUseUsageDescription": "تحديد المسافة لإنشاء وفتح الآثار المختومة في نطاقها الجغرافي فقط."
+      }
+    },
+    "android": {
+      "package": "app.atharseal.mobile",
+      "permissions": [
+        "CAMERA",
+        "RECORD_AUDIO",
+        "ACCESS_FINE_LOCATION"
+      ]
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "يحتاج التطبيق إلى الكاميرا لالتقاط صور حيّة مختومة فقط (لا يدعم الرفع من المعرض)."
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "يحتاج التطبيق إلى موقعك لختم الآثار وفتح الآثار القريبة منك فقط."
+        }
+      ],
+      "expo-secure-store"
+    ]
+  }
+}

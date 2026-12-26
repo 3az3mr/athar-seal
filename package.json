@@ -1,0 +1,38 @@
+{
+  "name": "athar-seal",
+  "version": "0.1.0",
+  "private": true,
+  "main": "expo-router/entry",
+  "scripts": {
+    "start": "expo start",
+    "android": "expo start --android",
+    "ios": "expo start --ios",
+    "server": "node --experimental-strip-types server/src/index.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "node --experimental-strip-types --test src/__tests__/core.test.ts",
+    "server:test": "node --experimental-strip-types --test server/tests/server.test.ts",
+    "test:all": "node --experimental-strip-types --test src/__tests__/core.test.ts server/tests/server.test.ts"
+  },
+  "dependencies": {
+    "@react-native-async-storage/async-storage": "2.1.2",
+    "expo": "~53.0.0",
+    "expo-camera": "~16.1.0",
+    "expo-crypto": "~14.1.0",
+    "expo-file-system": "~18.1.0",
+    "expo-haptics": "~14.1.0",
+    "expo-location": "~18.1.0",
+    "expo-router": "~5.0.0",
+    "expo-secure-store": "~14.2.0",
+    "expo-status-bar": "~2.2.0",
+    "lucide-react-native": "^0.475.0",
+    "react": "19.0.0",
+    "react-native": "0.79.2",
+    "react-native-safe-area-context": "5.4.0",
+    "react-native-screens": "~4.10.0",
+    "react-native-svg": "15.11.2"
+  },
+  "devDependencies": {
+    "@types/react": "~19.0.10",
+    "typescript": "~5.8.3"
+  }
+}
