@@ -1,0 +1,31 @@
+app = "athar-seal-api"
+primary_region = "fra"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  PORT = "4040"
+  HOST = "0.0.0.0"
+  DB_PATH = "/data/athar-seal.sqlite"
+  ALLOWED_ORIGINS = "https://3az3mr.github.io"
+  RATE_LIMIT_PER_MIN = "90"
+  REPORT_HIDE_THRESHOLD = "3"
+
+[mounts]
+  source = "athar_data"
+  destination = "/data"
+
+[http_service]
+  internal_port = 4040
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+[[http_service.checks]]
+  grace_period = "10s"
+  interval = "30s"
+  method = "GET"
+  timeout = "5s"
+  path = "/health"

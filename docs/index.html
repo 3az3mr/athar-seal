@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#0B0F17" />
+  <meta name="theme-color" content="#06090F" />
+  <meta name="description" content="كل متر على الأرض له حقيقة مختومة ببصمة SHA-256 — لا تُنشأ إلا حيّة من المكان، ولا تُفتح إلا وأنت واقف فيه." />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="أثَر مختوم" />
@@ -11,260 +12,866 @@
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <link rel="apple-touch-icon" href="./icon.svg" />
   <link rel="manifest" href="./manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #0B0F17;
-      --surface: #121826;
-      --raised: #1A2233;
-      --border: #253046;
-      --border-strong: #33415B;
+      --bg: #06090F;
+      --surface: #0D121D;
+      --raised: #141B29;
+      --raised-2: #1B2436;
+      --border: #232E44;
+      --border-strong: #32415E;
       --text: #F8FAFC;
-      --text-2: #A8B5C8;
-      --muted: #7888A1;
-      --accent: #F59E0B;
-      --accent-soft: rgba(245, 158, 11, 0.14);
-      --on-accent: #0B0F17;
+      --text-2: #B4C0D3;
+      --muted: #7C8CA6;
+      --accent: #F5A623;
+      --accent-dark: #D98A12;
+      --accent-soft: rgba(245, 166, 35, 0.14);
+      --accent-ring: rgba(245, 166, 35, 0.35);
+      --on-accent: #06090F;
       --ok: #10B981;
       --ok-soft: rgba(16, 185, 129, 0.14);
       --err: #EF4444;
       --err-soft: rgba(239, 68, 68, 0.14);
-      --r-sm: 8px;
-      --r-md: 12px;
-      --r-lg: 16px;
+      --r-sm: 10px;
+      --r-md: 14px;
+      --r-lg: 20px;
+      --r-xl: 26px;
       --r-pill: 999px;
-      --nav-h: 66px;
+      --nav-h: 72px;
+      --shadow-card: 0 10px 30px rgba(0, 0, 0, 0.35);
+      --font-ui: "IBM Plex Sans Arabic", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
     }
+
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
     html, body {
       margin: 0;
       padding: 0;
-      background: var(--bg);
+      background:
+        radial-gradient(640px 380px at 50% -80px, rgba(245, 166, 35, 0.12), transparent 68%),
+        var(--bg);
       color: var(--text);
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Arabic", sans-serif;
+      font-family: var(--font-ui);
       font-size: 15px;
-      line-height: 1.5;
+      line-height: 1.55;
       overflow-x: hidden;
+      min-height: 100svh;
     }
-    .app {
-      max-width: 520px;
+
+    button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .shell {
+      max-width: 500px;
       min-height: 100svh;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
-      padding-bottom: calc(var(--nav-h) + env(safe-area-inset-bottom) + 16px);
+      position: relative;
+      padding-bottom: calc(var(--nav-h) + env(safe-area-inset-bottom) + 22px);
     }
-    header {
+
+    /* Top App Header */
+    .topbar {
       position: sticky;
       top: 0;
-      z-index: 20;
-      background: rgba(11, 15, 23, 0.92);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
+      z-index: 25;
+      background: rgba(6, 9, 15, 0.86);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(35, 46, 68, 0.85);
       padding: calc(env(safe-area-inset-top) + 12px) 16px 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
     }
-    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
-    .brand-icon {
-      width: 38px; height: 38px; border-radius: var(--r-md);
-      background: var(--accent-soft); border: 1px solid var(--accent);
-      display: grid; place-items: center; color: var(--accent); flex-shrink: 0;
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      background: none;
+      border: 0;
+      padding: 0;
+      color: inherit;
+      font-family: inherit;
+      text-align: right;
+      cursor: pointer;
     }
-    .brand h1 { margin: 0; font-size: 17px; line-height: 1.2; font-weight: 800; }
-    .brand p { margin: 2px 0 0; font-size: 12px; color: var(--text-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .pill {
-      font-size: 12px; font-weight: 600; padding: 5px 10px;
-      border-radius: var(--r-pill); border: 1px solid var(--border);
-      background: var(--surface); color: var(--ok); white-space: nowrap; flex-shrink: 0;
+
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      flex-shrink: 0;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 16px rgba(245, 166, 35, 0.22);
     }
-    .pill.warn { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); }
-    main { padding: 14px 16px; display: flex; flex-direction: column; gap: 14px; flex: 1; }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 210px;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .mode-pill {
+      min-height: 34px;
+      padding: 0 10px;
+      border-radius: var(--r-pill);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-2);
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .mode-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .mode-pill.online {
+      border-color: rgba(16, 185, 129, 0.45);
+      color: var(--ok);
+      background: var(--ok-soft);
+    }
+
+    .mode-pill.online .mode-dot {
+      background: var(--ok);
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.22);
+    }
+
+    .icon-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--r-md);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-2);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: border-color 0.16s ease, color 0.16s ease;
+    }
+
+    .icon-btn:hover { border-color: var(--accent); color: var(--text); }
+
+    /* Main Content */
+    main {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      flex: 1;
+    }
+
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--r-lg);
-      padding: 14px;
+      padding: 16px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
+      box-shadow: var(--shadow-card);
     }
-    .card.raised { background: var(--raised); border-color: var(--border-strong); }
-    .card.ok { border-color: var(--ok); }
-    .card.err { border-color: var(--err); }
-    .row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+
+    .card.raised { background: var(--raised); border-color: var(--border-strong); box-shadow: none; }
+    .card.ok { border-color: rgba(16, 185, 129, 0.55); }
+    .card.err { border-color: rgba(239, 68, 68, 0.55); }
+    .card.accent { border-color: rgba(245, 166, 35, 0.5); }
+
+    .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
     .row-wrap { display: flex; flex-wrap: wrap; gap: 8px; }
-    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; direction: ltr; unicode-bidi: isolate; font-variant-numeric: tabular-nums; }
-    .muted { color: var(--muted); font-size: 12px; }
-    .sub { color: var(--text-2); font-size: 13px; margin: 0; }
-    .title { font-size: 16px; font-weight: 700; margin: 0; }
+    .stack-xs { display: flex; flex-direction: column; gap: 4px; }
+    .stack-sm { display: flex; flex-direction: column; gap: 8px; }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      direction: ltr;
+      unicode-bidi: isolate;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .h1 { font-size: 24px; font-weight: 700; line-height: 1.25; margin: 0; letter-spacing: -0.015em; }
+    .h2 { font-size: 17px; font-weight: 700; line-height: 1.3; margin: 0; }
+    .h3 { font-size: 15px; font-weight: 700; line-height: 1.35; margin: 0; }
+    .sub { font-size: 13px; color: var(--text-2); margin: 0; line-height: 1.6; }
+    .muted { font-size: 12px; color: var(--muted); }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-md);
+      padding: 10px 12px;
+      text-align: center;
+    }
+
+    .kpi-val {
+      font-family: var(--font-mono);
+      font-size: 20px;
+      font-weight: 600;
+      line-height: 1.15;
+      color: var(--text);
+    }
+
+    .kpi-val.accent { color: var(--accent); }
+    .kpi-val.ok { color: var(--ok); }
+    .kpi-label { font-size: 12px; color: var(--muted); margin-top: 3px; }
+
+    /* Badges */
     .badge {
-      display: inline-flex; align-items: center; gap: 5px;
-      padding: 3px 9px; border-radius: var(--r-sm);
-      font-size: 12px; font-weight: 600; border: 1px solid;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: var(--r-sm);
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid transparent;
       width: fit-content;
-    }
-    .badge.ok { color: var(--ok); border-color: var(--ok); background: var(--ok-soft); }
-    .badge.warn { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); }
-    .badge.err { color: var(--err); border-color: var(--err); background: var(--err-soft); }
-    .btn {
-      min-height: 46px; padding: 0 16px;
-      border-radius: var(--r-md); border: 1px solid var(--border-strong);
-      background: var(--raised); color: var(--text);
-      font-size: 14px; font-weight: 700; cursor: pointer;
-      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      font-family: inherit;
-    }
-    .btn:active { opacity: 0.85; transform: scale(0.99); }
-    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
-    .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
-    .btn.ghost { background: transparent; border-color: var(--border); color: var(--text-2); }
-    .btn.danger { background: var(--err-soft); border-color: var(--err); color: var(--err); }
-    .btn.full { width: 100%; }
-    input[type="search"], input[type="text"], textarea, select {
-      width: 100%; min-height: 46px; padding: 10px 14px;
-      border-radius: var(--r-md); border: 1px solid var(--border);
-      background: var(--bg); color: var(--text); font-size: 15px; font-family: inherit;
-      outline: none;
-    }
-    textarea { min-height: 104px; resize: vertical; }
-    input:focus, textarea:focus, select:focus { border-color: var(--accent); }
-    input[type="range"] { width: 100%; accent-color: var(--accent); height: 28px; cursor: pointer; }
-    .chips { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
-    .chips::-webkit-scrollbar { display: none; }
-    .chip {
-      flex-shrink: 0; min-height: 38px; padding: 0 14px;
-      border-radius: var(--r-pill); border: 1px solid var(--border);
-      background: var(--surface); color: var(--text-2);
-      font-size: 13px; font-weight: 600; cursor: pointer; font-family: inherit;
-    }
-    .chip.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
-    .trace-card {
-      text-align: right; cursor: pointer; font-family: inherit; color: inherit;
-      width: 100%; transition: border-color 0.15s ease;
-    }
-    .trace-card:hover { border-color: var(--accent); }
-    .radar-svg {
-      width: 100%; max-width: 300px; height: auto; margin: 0 auto; display: block;
-      background: var(--bg); border: 1px solid var(--border); border-radius: var(--r-md);
-    }
-    .cam-wrap {
-      position: relative; border-radius: var(--r-md); overflow: hidden;
-      border: 1px solid var(--border); background: #000;
-    }
-    .cam-wrap video, .cam-wrap img { width: 100%; max-height: 260px; object-fit: cover; display: block; }
-    .nav {
-      position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
-      width: 100%; max-width: 520px;
-      background: rgba(18, 24, 38, 0.96);
-      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-      border-top: 1px solid var(--border);
-      display: grid; grid-template-columns: repeat(3, 1fr);
-      padding-bottom: env(safe-area-inset-bottom);
-      z-index: 30;
-    }
-    .nav button {
-      min-height: var(--nav-h); background: transparent; border: none; border-top: 2px solid transparent;
-      color: var(--muted); font-family: inherit; font-size: 12px; font-weight: 700;
-      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
-      cursor: pointer;
-    }
-    .nav button.active { color: var(--accent); border-top-color: var(--accent); }
-    .toast {
-      position: fixed; bottom: calc(var(--nav-h) + env(safe-area-inset-bottom) + 14px);
-      left: 50%; transform: translateX(-50%);
-      background: var(--text); color: var(--bg);
-      padding: 9px 18px; border-radius: var(--r-pill);
-      font-size: 13px; font-weight: 700; z-index: 50;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
       white-space: nowrap;
     }
-    .hidden { display: none !important; }
-    .divider { height: 1px; background: var(--border); margin: 2px 0; }
-    .notice {
-      font-size: 12px; color: var(--text-2); line-height: 1.5;
-      background: var(--raised); border: 1px solid var(--border);
-      border-radius: var(--r-md); padding: 10px 12px;
+
+    .badge.ok { color: var(--ok); background: var(--ok-soft); border-color: rgba(16, 185, 129, 0.35); }
+    .badge.warn { color: var(--accent); background: var(--accent-soft); border-color: rgba(245, 166, 35, 0.35); }
+    .badge.err { color: var(--err); background: var(--err-soft); border-color: rgba(239, 68, 68, 0.35); }
+    .badge.neutral { color: var(--text-2); background: var(--raised); border-color: var(--border); }
+
+    /* Buttons */
+    .btn {
+      min-height: 46px;
+      padding: 0 16px;
+      border-radius: var(--r-md);
+      border: 1px solid var(--border-strong);
+      background: var(--raised);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.16s ease, border-color 0.16s ease;
     }
+
+    .btn:active { transform: scale(0.985); opacity: 0.9; }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn.primary {
+      background: linear-gradient(180deg, #FBBF24 0%, var(--accent) 100%);
+      border-color: var(--accent);
+      color: var(--on-accent);
+      box-shadow: 0 6px 20px rgba(245, 166, 35, 0.25);
+    }
+    .btn.ghost { background: transparent; border-color: var(--border); color: var(--text-2); }
+    .btn.danger { background: var(--err-soft); border-color: rgba(239, 68, 68, 0.45); color: var(--err); }
+    .btn.full { width: 100%; }
+    .btn.sm { min-height: 40px; padding: 0 12px; font-size: 13px; }
+
+    /* Inputs */
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field label { font-size: 12px; font-weight: 600; color: var(--text-2); }
+    input[type="search"], input[type="text"], input[type="url"], textarea, select {
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 14px;
+      border-radius: var(--r-md);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 15px;
+      font-family: inherit;
+      transition: border-color 0.15s ease;
+    }
+    input::placeholder, textarea::placeholder { color: var(--muted); }
+    input:focus, textarea:focus, select:focus { border-color: var(--accent); }
+    textarea { min-height: 110px; resize: vertical; line-height: 1.6; }
+    input[type="range"] { width: 100%; accent-color: var(--accent); height: 30px; cursor: pointer; }
+
+    /* Chips */
+    .chips {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+    .chips::-webkit-scrollbar { display: none; }
+    .chip {
+      flex-shrink: 0;
+      min-height: 40px;
+      padding: 0 14px;
+      border-radius: var(--r-pill);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-2);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+    .chip.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Animated Radar */
+    .radar-frame {
+      position: relative;
+      border-radius: var(--r-md);
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 50%, rgba(245, 166, 35, 0.08), transparent 72%),
+        var(--bg);
+      border: 1px solid var(--border);
+      padding: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .radar-svg { width: 100%; max-width: 290px; height: auto; display: block; }
+
+    @keyframes sweepSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .radar-sweep {
+      transform-origin: 130px 110px;
+      animation: sweepSpin 5.5s linear infinite;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .radar-sweep { animation: none; opacity: 0.25; }
+    }
+
+    /* Trace Cards */
+    .trace-card {
+      width: 100%;
+      text-align: right;
+      color: inherit;
+      font-family: inherit;
+      cursor: pointer;
+      transition: border-color 0.16s ease, transform 0.12s ease;
+    }
+    .trace-card:hover { border-color: var(--border-strong); }
+    .trace-card:active { transform: scale(0.992); }
+    .trace-card.unlocked { border-color: rgba(16, 185, 129, 0.42); }
+
+    .prox-bar-track {
+      height: 5px;
+      border-radius: var(--r-pill);
+      background: var(--raised-2);
+      overflow: hidden;
+    }
+    .prox-bar-fill {
+      height: 100%;
+      border-radius: var(--r-pill);
+      background: var(--accent);
+      transition: width 0.25s ease;
+    }
+    .prox-bar-fill.open { background: var(--ok); }
+
+    .divider { height: 1px; background: var(--border); }
+
+    /* Stepper */
+    .stepper {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+    .step-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-sm);
+      padding: 8px 6px;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .step-item.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .step-item.done {
+      border-color: rgba(16, 185, 129, 0.4);
+      background: var(--ok-soft);
+      color: var(--ok);
+    }
+
+    /* Camera Frame */
+    .cam-frame {
+      position: relative;
+      border-radius: var(--r-md);
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+      background: #000;
+      min-height: 190px;
+      display: grid;
+      place-items: center;
+    }
+    .cam-frame video, .cam-frame img { width: 100%; max-height: 270px; object-fit: cover; display: block; }
+    .reticle {
+      position: absolute;
+      inset: 14px;
+      pointer-events: none;
+      border: 1px dashed rgba(245, 166, 35, 0.45);
+      border-radius: 10px;
+    }
+    .cam-empty {
+      padding: 24px 16px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-2);
+    }
+
+    /* Option Segmented Grid */
+    .seg-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .seg-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .seg-btn {
+      min-height: 44px;
+      padding: 0 10px;
+      border-radius: var(--r-md);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text-2);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .seg-btn.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    /* Hash Compare Box */
+    .hash-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--r-md);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .hash-val {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      direction: ltr;
+      text-align: left;
+      word-break: break-all;
+      color: var(--text);
+    }
+
+    /* Bottom Floating Navigation */
+    .nav-wrap {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 500px;
+      padding: 0 12px calc(env(safe-area-inset-bottom) + 10px);
+      z-index: 30;
+      pointer-events: none;
+    }
+    .nav {
+      pointer-events: auto;
+      background: rgba(13, 18, 29, 0.94);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border-strong);
+      border-radius: 22px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      padding: 5px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+    }
+    .nav button {
+      min-height: 54px;
+      border-radius: 17px;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      cursor: pointer;
+      transition: background 0.16s ease, color 0.16s ease;
+    }
+    .nav button.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    /* Modals / Sheets */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(3, 5, 9, 0.78);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 12px;
+    }
+    .overlay.center { align-items: center; }
+    .sheet {
+      width: 100%;
+      max-width: 476px;
+      max-height: 90svh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--r-xl);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+    }
+
+    .pillar {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: var(--raised);
+      border: 1px solid var(--border);
+      border-radius: var(--r-md);
+      padding: 12px;
+    }
+    .pillar-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .toast {
+      position: fixed;
+      top: calc(env(safe-area-inset-top) + 74px);
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 80;
+      background: var(--text);
+      color: var(--bg);
+      padding: 9px 18px;
+      border-radius: var(--r-pill);
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+      white-space: nowrap;
+      max-width: 92vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .hidden { display: none !important; }
   </style>
 </head>
 <body>
-  <div class="app">
-    <header>
-      <div class="brand">
-        <div class="brand-icon" aria-hidden="true">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/>
-            <path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>
-          </svg>
-        </div>
+  <div class="shell">
+    <header class="topbar">
+      <button type="button" class="brand" id="brandHomeBtn" aria-label="العودة للرادار">
+        <img class="brand-mark" src="./icon.svg" alt="" width="40" height="40" />
         <div style="min-width:0">
-          <h1>أثَر مختوم</h1>
-          <p id="headerSub">رادار الآثار الحيّة • 0 م</p>
+          <div class="brand-title">أثَر مختوم</div>
+          <div class="brand-sub" id="headerSub">كل متر له حقيقة مختومة</div>
         </div>
+      </button>
+      <div class="top-actions">
+        <button type="button" id="modePill" class="mode-pill" aria-label="حالة الاتصال بالخادم">
+          <span class="mode-dot"></span>
+          <span id="modeText">محلي</span>
+        </button>
+        <button type="button" id="openSettingsBtn" class="icon-btn" aria-label="الإعدادات والربط بالسيرفر">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+        </button>
       </div>
-      <span id="statusPill" class="pill">جاهز</span>
     </header>
 
     <main id="screen"></main>
 
-    <nav class="nav" aria-label="التنقل الرئيسي">
-      <button type="button" data-tab="radar" class="active">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 12l5-5"/></svg>
-        <span>الرادار</span>
-      </button>
-      <button type="button" data-tab="seal">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>
-        <span>ختم حي</span>
-      </button>
-      <button type="button" data-tab="verify">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
-        <span>التحقق</span>
-      </button>
-    </nav>
+    <div class="nav-wrap">
+      <nav class="nav" aria-label="التنقل الرئيسي">
+        <button type="button" data-tab="radar" class="active">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 12l4.8-4.8"/><circle cx="12" cy="12" r="2.2"/></svg>
+          <span>الرادار</span>
+        </button>
+        <button type="button" data-tab="seal">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polygon points="12 2 19 5 22 12 19 19 12 22 5 19 2 12 5 5 12 2"/><path d="M12 8v8M8 12h8"/></svg>
+          <span>ختم حي</span>
+        </button>
+        <button type="button" data-tab="verify">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+          <span>التحقق</span>
+        </button>
+      </nav>
+    </div>
   </div>
 
-  <div id="toast" class="toast hidden"></div>
+  <!-- Onboarding Sheet -->
+  <div id="onboardModal" class="overlay center hidden" role="dialog" aria-modal="true" aria-labelledby="onboardTitle">
+    <div class="sheet">
+      <div style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px">
+        <img src="./icon.svg" alt="شعار أثَر مختوم" width="68" height="68" style="border-radius:18px;box-shadow:0 8px 30px rgba(245,166,35,0.28)" />
+        <span class="badge warn">هوية الواقع • RAW TRACE</span>
+        <h1 id="onboardTitle" class="h1">كل متر على الأرض<br/>له حقيقة مختومة</h1>
+        <p class="sub">لا تُنشأ الآثار إلا بالالتقاط الحي من المكان، ولا تُفتح إلا وأنت واقف فعلًا داخل نطاقها.</p>
+      </div>
+      <div class="stack-sm">
+        <div class="pillar">
+          <div class="pillar-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+          </div>
+          <div>
+            <div class="h3">التقاط حي بدون تزييف</div>
+            <div class="muted">ممنوع الرفع من الاستوديو أو تعديل الذكاء الاصطناعي.</div>
+          </div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div>
+            <div class="h3">مقفول بنطاق جغرافي</div>
+            <div class="muted">اقترب على الرادار من النقطة عشان ينفتح لك المحتوى.</div>
+          </div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+          </div>
+          <div>
+            <div class="h3">بصمة SHA-256 لا تُزوّر</div>
+            <div class="muted">تعديل حرف واحد يغيّر البصمة ويكشف التلاعب فورًا.</div>
+          </div>
+        </div>
+      </div>
+      <button type="button" id="startAppBtn" class="btn primary full">ابدأ اكتشاف الرادار</button>
+    </div>
+  </div>
+
+  <!-- Settings & Shared Server Sheet -->
+  <div id="settingsModal" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="sheet">
+      <div class="row">
+        <h2 id="settingsTitle" class="h2">الإعدادات والربط المشترك</h2>
+        <button type="button" id="closeSettingsBtn" class="btn ghost sm">إغلاق</button>
+      </div>
+
+      <div class="field">
+        <label for="nickInput">اسمك الظاهر على أختامك (اختياري)</label>
+        <input id="nickInput" type="text" maxlength="28" placeholder="مثال: أبو عمر" />
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="stack-sm">
+        <div class="row">
+          <span class="h3">تشغيل التطبيق للجميع (سيرفر مشترك)</span>
+          <span id="settingsModeBadge" class="badge warn">وضع محلي</span>
+        </div>
+        <p class="muted" style="margin:0;line-height:1.55">
+          حاليًا الآثار تُحفظ على هاتفك. أول ما ترفع السيرفر الموجود في GitHub على Render أو Fly.io، ضع الرابط هنا عشان <strong>كل الناس</strong> يشوفوا ويفتحوا آثار بعض مباشرة.
+        </p>
+        <div class="field">
+          <label for="apiUrlInput">رابط الخادم (API URL)</label>
+          <input id="apiUrlInput" type="url" dir="ltr" placeholder="https://athar-seal-api.onrender.com" />
+        </div>
+        <div class="row-wrap">
+          <button type="button" id="connectApiBtn" class="btn primary" style="flex:1">فحص والاتصال بالسيرفر</button>
+          <button type="button" id="disconnectApiBtn" class="btn ghost sm">الوضع المحلي</button>
+        </div>
+        <div id="apiTestMsg" class="muted hidden"></div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="row-wrap">
+        <button type="button" id="showIntroBtn" class="btn ghost sm" style="flex:1">عرض الشرح التعريفي</button>
+        <button type="button" id="resetDataBtn" class="btn danger sm" style="flex:1">إعادة تعيين البيانات المحلية</button>
+      </div>
+
+      <div class="muted" style="text-align:center">
+        <a href="https://github.com/3az3mr/athar-seal" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:none">المصدر ودليل نشر السيرفر على GitHub ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
   <script>
-    const STORAGE_KEY = 'athar_seal_pwa_v1';
+    const STORAGE_TRACES = 'athar_seal_pwa_v2_traces';
+    const STORAGE_CONFIG = 'athar_seal_pwa_v2_config';
     const CAT_LABELS = {
       warning: 'تحذير مكان',
       secret: 'سر المكان',
       witness: 'شهادة حدث',
       moment: 'لحظة حيّة',
     };
+    const DEFAULT_ORIGIN = { lat: 24.7136, lng: 46.6753, accuracyMeters: 8 };
 
-    let tab = 'radar';
-    let walkPos = 0;
-    let filterCat = 'all';
-    let searchQ = '';
-    let detailId = null;
-    let verifyId = null;
-    let verifyBody = '';
-    let verifyRes = null;
-    let activeStream = null;
-    let capturedPhotoData = null;
-    let capturedPhotoHash = null;
-    let gpsLabel = null;
-    let traces = [];
+    let config = {
+      nickname: '',
+      apiUrl: '',
+      onboarded: false,
+    };
+
+    let state = {
+      tab: 'radar',
+      walkPos: 0,
+      userGps: null,
+      filterCat: 'all',
+      searchQ: '',
+      detailId: null,
+      sharedCert: null,
+      sealReceipt: null,
+      sealForm: { title: '', body: '', place: '', category: 'warning', radius: 25, expiry: '7d' },
+      verifyId: null,
+      verifyBody: '',
+      verifyRes: null,
+      camStream: null,
+      capturedData: null,
+      capturedHash: null,
+      isRemoteConnected: false,
+      remoteLoading: false,
+      reportOpen: false,
+      traces: [],
+    };
 
     function esc(s) {
-      return String(s).replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+      return String(s ?? '').replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
     }
 
     function shortHash(h) {
-      return h && h.length > 16 ? h.slice(0, 8) + '…' + h.slice(-8) : h || '';
+      return h && h.length > 16 ? `${h.slice(0, 8)}…${h.slice(-8)}` : h || '';
+    }
+
+    function timeAgoAr(iso) {
+      const diffMin = Math.max(0, Math.floor((Date.now() - new Date(iso).getTime()) / 60000));
+      if (diffMin < 1) return 'الآن';
+      if (diffMin < 60) return `منذ ${diffMin} د`;
+      const h = Math.floor(diffMin / 60);
+      if (h < 24) return `منذ ${h} س`;
+      const d = Math.floor(h / 24);
+      return `منذ ${d} ي`;
     }
 
     function toast(msg) {
       const el = document.getElementById('toast');
       el.textContent = msg;
       el.classList.remove('hidden');
-      clearTimeout(window.__t);
-      window.__t = setTimeout(() => el.classList.add('hidden'), 2000);
+      clearTimeout(window.__toastT);
+      window.__toastT = setTimeout(() => el.classList.add('hidden'), 2400);
+    }
+
+    function haversineMeters(a, b) {
+      const rad = (x) => (x * Math.PI) / 180;
+      const dLat = rad(b.lat - a.lat);
+      const dLng = rad(b.lng - a.lng);
+      const h = Math.sin(dLat / 2) ** 2 + Math.cos(rad(a.lat)) * Math.cos(rad(b.lat)) * Math.sin(dLng / 2) ** 2;
+      return Math.round(6371000 * 2 * Math.atan2(Math.sqrt(h), Math.sqrt(Math.max(0, 1 - h))));
+    }
+
+    function normalizeUrl(raw) {
+      const s = String(raw || '').trim().replace(/\/+$/, '');
+      if (!/^https?:\/\/[a-zA-Z0-9.-]+(:\d+)?(\/.*)?$/.test(s)) return null;
+      return s;
+    }
+
+    function loadConfig() {
+      try {
+        const saved = localStorage.getItem(STORAGE_CONFIG);
+        if (saved) config = { ...config, ...JSON.parse(saved) };
+      } catch {}
+      // Support ?api=https://... share link so owner can distribute one global URL
+      const params = new URLSearchParams(location.search);
+      const apiParam = normalizeUrl(params.get('api'));
+      if (apiParam) {
+        config.apiUrl = apiParam;
+        saveConfig();
+      }
+    }
+
+    function saveConfig() {
+      try { localStorage.setItem(STORAGE_CONFIG, JSON.stringify(config)); } catch {}
+    }
+
+    function saveLocalTraces() {
+      try {
+        // Keep photo payloads modest to avoid blowing localStorage quota
+        localStorage.setItem(STORAGE_TRACES, JSON.stringify(state.traces.slice(0, 40)));
+      } catch {}
     }
 
     async function sha256Hex(str) {
@@ -282,40 +889,48 @@
       return ((h1 >>> 0).toString(16).padStart(8, '0') + (h2 >>> 0).toString(16).padStart(8, '0')).repeat(4);
     }
 
-    async function sealCanonical(t) {
+    async function createCanonicalProof(t) {
       const contentHash = await sha256Hex(t.body.trim());
-      const canonical = JSON.stringify([1, t.title.trim(), t.category, t.mediaType, t.body.trim(), t.anchorM, t.radiusM, t.capturedAtIso, 'live_sensor', contentHash]);
-      const hash = await sha256Hex(canonical);
-      return { contentHash, hash, sealId: 'AS-' + hash.slice(0, 6).toUpperCase() + '-' + hash.slice(6, 10).toUpperCase() };
-    }
-
-    function saveLocal() {
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(traces)); } catch {}
+      const lat = Number((t.location?.lat ?? DEFAULT_ORIGIN.lat).toFixed(6));
+      const lng = Number((t.location?.lng ?? DEFAULT_ORIGIN.lng).toFixed(6));
+      const radiusM = Number(t.radiusM || 25);
+      const canonical = JSON.stringify([
+        1,
+        t.title.trim(),
+        t.category,
+        t.mediaType || 'note',
+        t.body.trim(),
+        lat,
+        lng,
+        radiusM,
+        t.capturedAtIso,
+        'live_sensor',
+        contentHash,
+      ]);
+      const canonicalHash = await sha256Hex(canonical);
+      const sealId = `AS-${canonicalHash.slice(0, 6).toUpperCase()}-${canonicalHash.slice(6, 10).toUpperCase()}`;
+      return {
+        sealId,
+        contentHash,
+        canonicalHash,
+        capturedAtIso: t.capturedAtIso,
+        captureSource: 'live_sensor',
+        attestationLevel: 'local_sha256_mvp',
+        attestationNote: 'ختم SHA-256 حيّ من المتصفح/الجهاز.',
+        deviceKeyId: 'WEB-PWA-01',
+      };
     }
 
     function stopCamera() {
-      if (activeStream) {
-        activeStream.getTracks().forEach((tr) => tr.stop());
-        activeStream = null;
+      if (state.camStream) {
+        state.camStream.getTracks().forEach((tr) => tr.stop());
+        state.camStream = null;
       }
     }
 
-    async function loadInitial() {
-      try {
-        const saved = localStorage.getItem(STORAGE_KEY);
-        if (saved) {
-          const parsed = JSON.parse(saved);
-          if (Array.isArray(parsed) && parsed.length > 0) {
-            traces = parsed;
-            verifyId = traces[0].id;
-            verifyBody = traces[0].body;
-            return;
-          }
-        }
-      } catch {}
-
+    async function buildSeedTraces() {
       const hoursAgo = (h) => new Date(Date.now() - h * 3600000).toISOString();
-      const seeds = [
+      const rawSeeds = [
         {
           id: 'seed-1',
           title: 'تحذير مهم عن عزل الصوت في المبنى',
@@ -323,10 +938,12 @@
           mediaType: 'voice',
           teaser: 'ملاحظة مختومة من ساكن سابق على بُعد أمتار منك.',
           body: 'قبل ما توقّع عقد الإيجار: الشقة ممتازة في الشتا لكن عزل الصوت ناحية الشارع الشرقي ضعيف بعد الساعة 11 مساءً، وضغط المياه يقل بالدور الرابع الصبح.',
-          placeLabel: 'مدخل المبنى السكني — طريق الملك فهد',
-          coords: '24.713708, 46.675379',
+          placeLabel: 'مدخل المبنى — طريق الملك فهد',
+          author: 'ساكن سابق',
           anchorM: 12,
+          location: { lat: 24.713708, lng: 46.675379 },
           radiusM: 25,
+          expiry: 'permanent',
           capturedAtIso: hoursAgo(18),
         },
         {
@@ -337,9 +954,11 @@
           teaser: 'سر صغير تركه شخص واقف عند الزاوية الغربية.',
           body: 'الطاولة رقم 4 عند الشباك الجانبي فيها فيش كهرباء مخفي تحت الرف، وضوء الغروب ما يضرب الشاشة بين 4:30 و6:00 مساءً.',
           placeLabel: 'ركن المقهى الغربي — حي العليا',
-          coords: '24.713978, 46.675498',
+          author: 'خالد م.',
           anchorM: 60,
+          location: { lat: 24.713978, lng: 46.675498 },
           radiusM: 25,
+          expiry: '7d',
           capturedAtIso: hoursAgo(7),
         },
         {
@@ -350,271 +969,583 @@
           teaser: 'شهادة حيّة غير معدّلة لحالة المدخل الآن.',
           body: 'الصف عند البوابة الشمالية متحرّك خلال 6 دقائق فقط، بينما البوابة الشرقية مقفولة للصيانة حاليًا. الأفضل استخدام المسار الأيمن.',
           placeLabel: 'الساحة الشمالية — الممر الرئيسي',
-          coords: '24.714454, 46.675893',
+          author: 'شاهد ميداني',
           anchorM: 105,
+          location: { lat: 24.714454, lng: 46.675893 },
           radiusM: 25,
+          expiry: '24h',
           capturedAtIso: hoursAgo(2),
         },
       ];
-
-      for (const s of seeds) {
-        const proof = await sealCanonical(s);
-        traces.push({ ...s, ...proof });
+      const out = [];
+      for (const s of rawSeeds) {
+        const proof = await createCanonicalProof(s);
+        out.push({ ...s, id: proof.sealId, proof, unlockedRemote: true });
       }
-      verifyId = traces[0].id;
-      verifyBody = traces[0].body;
-      saveLocal();
+      return out;
+    }
+
+    async function loadLocalTraces() {
+      try {
+        const saved = localStorage.getItem(STORAGE_TRACES);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            state.traces = parsed;
+            return;
+          }
+        }
+      } catch {}
+      state.traces = await buildSeedTraces();
+      saveLocalTraces();
+    }
+
+    async function syncFromRemote() {
+      const api = normalizeUrl(config.apiUrl);
+      if (!api) {
+        state.isRemoteConnected = false;
+        return;
+      }
+      state.remoteLoading = true;
+      try {
+        const loc = state.userGps || DEFAULT_ORIGIN;
+        const qs = new URLSearchParams({ lat: String(loc.lat), lng: String(loc.lng), accuracyM: String(loc.accuracyMeters || 10) });
+        const res = await fetch(`${api}/v1/traces?${qs.toString()}`);
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        state.traces = (data.items || []).map((dto) => ({
+          id: dto.id,
+          title: dto.title,
+          category: dto.category,
+          mediaType: dto.mediaType,
+          teaser: dto.teaser,
+          body: dto.body || '',
+          placeLabel: dto.placeLabel,
+          author: 'موثّق حي',
+          location: dto.location,
+          anchorM: dto.distanceMeters ?? 0,
+          radiusM: dto.unlockRadiusMeters,
+          expiry: dto.expiry,
+          capturedAtIso: dto.proof.capturedAtIso,
+          proof: dto.proof,
+          unlockedRemote: Boolean(dto.unlocked),
+          isRemote: true,
+        }));
+        state.isRemoteConnected = true;
+      } catch {
+        state.isRemoteConnected = false;
+      } finally {
+        state.remoteLoading = false;
+      }
+    }
+
+    function computeDistanceAndLock(t) {
+      if (state.isRemoteConnected && t.isRemote) {
+        const d = state.userGps ? haversineMeters(state.userGps, t.location) : (t.anchorM ?? 0);
+        return { dist: d, open: Boolean(t.unlockedRemote || d <= t.radiusM) };
+      }
+      const dist = Math.abs((t.anchorM ?? 0) - state.walkPos);
+      return { dist, open: dist <= t.radiusM };
+    }
+
+    function encodeSharePayload(t) {
+      const obj = {
+        id: t.proof.sealId,
+        ti: t.title,
+        pl: t.placeLabel,
+        ca: t.category,
+        te: t.teaser,
+        la: t.location?.lat ?? DEFAULT_ORIGIN.lat,
+        ln: t.location?.lng ?? DEFAULT_ORIGIN.lng,
+        rm: t.radiusM,
+        ts: t.proof.capturedAtIso,
+        ha: t.proof.canonicalHash,
+      };
+      const bytes = new TextEncoder().encode(JSON.stringify(obj));
+      let bin = '';
+      bytes.forEach((b) => (bin += String.fromCharCode(b)));
+      return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    }
+
+    function decodeSharePayload() {
+      const m = location.hash.match(/#seal=([A-Za-z0-9_-]+)/);
+      if (!m) return null;
+      try {
+        const b64 = m[1].replace(/-/g, '+').replace(/_/g, '/');
+        const bin = atob(b64);
+        const bytes = Uint8Array.from(bin, (c) => c.charCodeAt(0));
+        return JSON.parse(new TextDecoder().decode(bytes));
+      } catch {
+        return null;
+      }
     }
 
     function updateChrome() {
-      document.getElementById('headerSub').textContent = gpsLabel
-        ? `GPS حقيقي: ${gpsLabel}`
-        : `موقع تجريبي على الشارع • ${walkPos} م`;
+      const pill = document.getElementById('modePill');
+      const modeText = document.getElementById('modeText');
+      const sub = document.getElementById('headerSub');
+      const sBadge = document.getElementById('settingsModeBadge');
+
+      if (state.isRemoteConnected) {
+        pill.className = 'mode-pill online';
+        modeText.textContent = 'متصل للكل';
+        sBadge.className = 'badge ok';
+        sBadge.textContent = 'متصل بالسيرفر';
+      } else {
+        pill.className = 'mode-pill';
+        modeText.textContent = 'محلي';
+        sBadge.className = 'badge warn';
+        sBadge.textContent = 'وضع محلي';
+      }
+
+      sub.textContent = state.userGps
+        ? `GPS: ${state.userGps.lat.toFixed(4)}, ${state.userGps.lng.toFixed(4)}`
+        : `موقع تجريبي • ${state.walkPos} م`;
+
       document.querySelectorAll('.nav button').forEach((b) => {
-        b.classList.toggle('active', b.dataset.tab === tab);
+        b.classList.toggle('active', b.dataset.tab === state.tab);
       });
     }
 
-    function radarSvgMarkup() {
-      const pins = traces.slice(0, 12).map((t, i) => {
-        const dist = Math.abs(t.anchorM - walkPos);
-        const open = dist <= t.radiusM;
-        const r = Math.min(86, Math.max(18, dist * 0.8));
-        const a = i * 2.05 - 0.75;
+    function radarSvg() {
+      const pins = state.traces.slice(0, 12).map((t, i) => {
+        const { dist, open } = computeDistanceAndLock(t);
+        const r = Math.min(88, Math.max(20, dist * 0.8));
+        const a = i * 2.08 - 0.72;
         const x = 130 + Math.cos(a) * r;
         const y = 110 + Math.sin(a) * r;
-        const col = open ? '#10B981' : '#F59E0B';
+        const col = open ? '#10B981' : '#F5A623';
         return `<g data-pin="${esc(t.id)}" style="cursor:pointer">
-          <circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="11" fill="${col}" fill-opacity="0.18" stroke="${col}" stroke-width="1.5"/>
-          <circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.5" fill="${col}"/>
-          <text x="${x.toFixed(1)}" y="${(y - 14).toFixed(1)}" text-anchor="middle" fill="#F8FAFC" font-size="11" font-family="monospace">${dist}m</text>
+          <circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="12" fill="${col}" fill-opacity="0.18" stroke="${col}" stroke-width="1.5"/>
+          <circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.6" fill="${col}"/>
+          <text x="${x.toFixed(1)}" y="${(y - 15).toFixed(1)}" text-anchor="middle" fill="#F8FAFC" font-size="11" font-family="IBM Plex Mono, monospace">${dist}m</text>
         </g>`;
       }).join('');
 
-      return `<svg viewBox="0 0 260 220" class="radar-svg" aria-label="رادار الآثار القريبة">
-        <circle cx="130" cy="110" r="90" fill="none" stroke="#253046" stroke-dasharray="4 4"/>
-        <circle cx="130" cy="110" r="60" fill="none" stroke="#253046" stroke-dasharray="4 4"/>
-        <circle cx="130" cy="110" r="30" fill="none" stroke="#33415B"/>
-        <line x1="40" y1="110" x2="220" y2="110" stroke="#253046" stroke-opacity="0.6"/>
-        <line x1="130" y1="20" x2="130" y2="200" stroke="#253046" stroke-opacity="0.6"/>
-        ${pins}
-        <circle cx="130" cy="110" r="11" fill="#F59E0B" fill-opacity="0.22"/>
-        <circle cx="130" cy="110" r="4.5" fill="#F59E0B"/>
-      </svg>`;
+      return `<div class="radar-frame">
+        <svg viewBox="0 0 260 220" class="radar-svg" aria-label="رادار القرب الحي">
+          <defs>
+            <linearGradient id="sweepGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#F5A623" stop-opacity="0"/>
+              <stop offset="100%" stop-color="#F5A623" stop-opacity="0.28"/>
+            </linearGradient>
+          </defs>
+          <circle cx="130" cy="110" r="92" fill="none" stroke="#232E44" stroke-dasharray="4 4"/>
+          <circle cx="130" cy="110" r="62" fill="none" stroke="#232E44" stroke-dasharray="4 4"/>
+          <circle cx="130" cy="110" r="32" fill="none" stroke="#32415E"/>
+          <line x1="38" y1="110" x2="222" y2="110" stroke="#232E44" stroke-opacity="0.6"/>
+          <line x1="130" y1="18" x2="130" y2="202" stroke="#232E44" stroke-opacity="0.6"/>
+          <g class="radar-sweep">
+            <path d="M130 110 L130 18 A92 92 0 0 1 206 58 Z" fill="url(#sweepGrad)"/>
+            <line x1="130" y1="110" x2="130" y2="18" stroke="#F5A623" stroke-opacity="0.7" stroke-width="1.5"/>
+          </g>
+          ${pins}
+          <circle cx="130" cy="110" r="11" fill="#F5A623" fill-opacity="0.24"/>
+          <circle cx="130" cy="110" r="4.5" fill="#F5A623"/>
+        </svg>
+      </div>`;
+    }
+
+    function renderSharedCertificate(el, cert) {
+      el.innerHTML = `
+        <section class="card ok" style="padding:20px;gap:14px">
+          <div style="display:flex;align-items:center;gap:10px">
+            <img src="./icon.svg" alt="" width="40" height="40" style="border-radius:10px"/>
+            <div>
+              <span class="badge ok">شهادة ختم قابلة للتحقق</span>
+              <h2 class="h2" style="margin-top:4px">${esc(cert.ti)}</h2>
+            </div>
+          </div>
+          <p class="sub">${esc(cert.te || 'محتوى الأثر محمي — افتحه فقط عند وقوفك داخل نطاقه الجغرافي.')}</p>
+          <div class="hash-box">
+            <span class="muted">رقم الختم (Seal ID)</span>
+            <span class="hash-val">${esc(cert.id)}</span>
+          </div>
+          <div class="hash-box">
+            <span class="muted">المكان والإحداثيات (نطاق ${esc(cert.rm)} م)</span>
+            <span class="sub">${esc(cert.pl)}</span>
+            <span class="hash-val">${Number(cert.la).toFixed(6)}, ${Number(cert.ln).toFixed(6)}</span>
+          </div>
+          <div class="hash-box">
+            <span class="muted">البصمة المعيارية (SHA-256)</span>
+            <span class="hash-val">${esc(cert.ha)}</span>
+          </div>
+          <div class="hash-box">
+            <span class="muted">وقت الالتقاط الحي</span>
+            <span class="hash-val">${esc(cert.ts)}</span>
+          </div>
+          <button type="button" id="closeSharedCert" class="btn primary full">فتح تطبيق أثَر مختوم</button>
+        </section>`;
+      document.getElementById('closeSharedCert').onclick = () => {
+        state.sharedCert = null;
+        history.replaceState(null, '', location.pathname + location.search);
+        render();
+      };
     }
 
     function renderRadar(el) {
-      if (detailId) {
-        const t = traces.find((x) => x.id === detailId);
+      if (state.detailId) {
+        const t = state.traces.find((x) => x.id === state.detailId);
         if (t) {
-          const dist = Math.abs(t.anchorM - walkPos);
-          const open = dist <= t.radiusM;
+          const { dist, open } = computeDistanceAndLock(t);
           el.innerHTML = `
-            <button type="button" id="backBtn" class="btn ghost" style="align-self:flex-start;min-height:40px">← رجوع للرادار</button>
+            <button type="button" id="backRadarBtn" class="btn ghost sm" style="align-self:flex-start">← رجوع للرادار</button>
             <section class="card">
               <div class="row">
                 <span class="badge ok">مختوم بالحضور الحي</span>
                 <span class="mono">${dist} م</span>
               </div>
-              <h2 class="title">${esc(t.title)}</h2>
+              <div class="muted">${esc(CAT_LABELS[t.category])} • ${esc(t.author || 'موثّق حي')} • ${timeAgoAr(t.capturedAtIso)}</div>
+              <h2 class="h2">${esc(t.title)}</h2>
               <p class="sub">${esc(t.placeLabel)}</p>
             </section>
-            <section class="card raised ${open ? 'ok' : ''}">
-              <span class="badge ${open ? 'ok' : 'warn'}">${open ? 'مفتوح — أنت داخل النطاق' : `مقفول — اقترب لنطاق ${t.radiusM} م`}</span>
-              <p style="margin:0;line-height:1.7">${esc(open ? t.body : t.teaser)}</p>
-              ${open && t.photoData ? `<img src="${t.photoData}" alt="لقطة حيّة مختومة" style="width:100%;border-radius:12px;border:1px solid var(--border)" />` : ''}
+
+            <section class="card raised ${open ? 'ok' : 'accent'}">
+              <span class="badge ${open ? 'ok' : 'warn'}">${open ? 'مفتوح الآن — داخل النطاق' : `مقفول — اقترب إلى ${t.radiusM} م`}</span>
+              <p style="margin:0;line-height:1.75;font-size:15px">${esc(open ? t.body : t.teaser)}</p>
+              ${open && t.photoData ? `<img src="${t.photoData}" alt="لقطة حيّة مختومة" style="width:100%;border-radius:12px;border:1px solid var(--border)"/>` : ''}
             </section>
+
             <section class="card">
-              <h3 class="title" style="font-size:14px">شهادة الختم الرقمي</h3>
-              <div class="muted">رقم الختم</div>
-              <div class="mono">${esc(t.sealId)}</div>
-              <div class="muted">الإحداثيات</div>
-              <div class="mono">${esc(t.coords || '24.713600, 46.675300')}</div>
-              <div class="muted">البصمة المعيارية (SHA-256)</div>
-              <div class="mono" style="word-break:break-all">${esc(t.hash)}</div>
-              ${t.photoHash ? `<div class="muted">بصمة الصورة الحيّة (SHA-256)</div><div class="mono" style="word-break:break-all">${esc(t.photoHash)}</div>` : ''}
-              <div class="row-wrap" style="margin-top:6px">
-                <button type="button" id="shareProofBtn" class="btn primary" style="flex:1">مشاركة الشهادة</button>
-                <button type="button" id="openVerifyBtn" class="btn ghost">فحص التلاعب</button>
+              <h3 class="h3">شهادة الختم الرقمي</h3>
+              <div class="hash-box">
+                <span class="muted">رقم الختم</span>
+                <span class="hash-val">${esc(t.proof.sealId)}</span>
               </div>
+              <div class="hash-box">
+                <span class="muted">الإحداثيات</span>
+                <span class="hash-val">${Number(t.location?.lat ?? DEFAULT_ORIGIN.lat).toFixed(6)}, ${Number(t.location?.lng ?? DEFAULT_ORIGIN.lng).toFixed(6)}</span>
+              </div>
+              <div class="hash-box">
+                <span class="muted">البصمة المعيارية (SHA-256)</span>
+                <span class="hash-val">${esc(t.proof.canonicalHash)}</span>
+              </div>
+              <div class="row-wrap">
+                <button type="button" id="shareSealBtn" class="btn primary" style="flex:1">مشاركة رابط الشهادة</button>
+                <button type="button" id="goVerifyBtn" class="btn ghost sm">فحص التلاعب</button>
+              </div>
+              ${state.isRemoteConnected ? `<button type="button" id="toggleReportBtn" class="btn danger sm full">إبلاغ عن محتوى مخالف</button>` : ''}
+              ${state.reportOpen ? `
+                <div class="stack-sm" style="padding-top:6px;border-top:1px solid var(--border)">
+                  <input id="reportReason" type="text" placeholder="اكتب سبب البلاغ (سبام، مضلل...)" />
+                  <button type="button" id="sendReportBtn" class="btn danger sm full">إرسال البلاغ</button>
+                </div>` : ''}
             </section>`;
-          document.getElementById('backBtn').onclick = () => { detailId = null; render(); };
-          document.getElementById('openVerifyBtn').onclick = () => { verifyId = t.id; verifyBody = t.body; verifyRes = null; tab = 'verify'; detailId = null; render(); };
-          document.getElementById('shareProofBtn').onclick = async () => {
-            const text = `أثَر مختوم — ${t.title}\nSeal ID: ${t.sealId}\nSHA-256: ${t.hash}\n${location.href}`;
+
+          document.getElementById('backRadarBtn').onclick = () => { state.detailId = null; state.reportOpen = false; render(); };
+          document.getElementById('goVerifyBtn').onclick = () => {
+            state.verifyId = t.id;
+            state.verifyBody = t.body || t.teaser;
+            state.verifyRes = null;
+            state.tab = 'verify';
+            state.detailId = null;
+            render();
+          };
+          document.getElementById('shareSealBtn').onclick = async () => {
+            const shareUrl = `${location.origin}${location.pathname}#seal=${encodeSharePayload(t)}`;
+            const text = `أثَر مختوم — ${t.title}\nرقم الختم: ${t.proof.sealId}\n${shareUrl}`;
             if (navigator.share) {
-              try { await navigator.share({ title: t.title, text }); return; } catch {}
+              try { await navigator.share({ title: t.title, text, url: shareUrl }); return; } catch {}
             }
-            try { await navigator.clipboard.writeText(text); toast('تم نسخ شهادة الختم'); } catch { toast('لم يتم النسخ'); }
+            try { await navigator.clipboard.writeText(shareUrl); toast('تم نسخ رابط شهادة الختم'); } catch { toast('لم نتمكن من النسخ'); }
+          };
+          const trBtn = document.getElementById('toggleReportBtn');
+          if (trBtn) trBtn.onclick = () => { state.reportOpen = !state.reportOpen; renderRadar(el); };
+          const srBtn = document.getElementById('sendReportBtn');
+          if (srBtn) srBtn.onclick = async () => {
+            const reason = document.getElementById('reportReason').value.trim();
+            if (reason.length < 3) { toast('اكتب سبب واضح للبلاغ'); return; }
+            try {
+              const api = normalizeUrl(config.apiUrl);
+              const res = await fetch(`${api}/v1/traces/${encodeURIComponent(t.id)}/report`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ reason }),
+              });
+              const d = await res.json();
+              toast(d.hidden ? 'تم إخفاء الأثر مؤقتًا للمراجعة' : 'تم تسجيل البلاغ بنجاح');
+              state.reportOpen = false;
+              await syncFromRemote();
+              render();
+            } catch {
+              toast('تعذّر إرسال البلاغ الآن');
+            }
           };
           return;
         }
       }
 
-      const unlockedCount = traces.filter((t) => Math.abs(t.anchorM - walkPos) <= t.radiusM).length;
-      const list = traces
-        .map((t) => ({ ...t, dist: Math.abs(t.anchorM - walkPos) }))
-        .filter((t) => (filterCat === 'all' || t.category === filterCat) && (!searchQ || t.title.toLowerCase().includes(searchQ) || t.placeLabel.toLowerCase().includes(searchQ) || t.sealId.toLowerCase().includes(searchQ)))
+      const unlockedTotal = state.traces.filter((t) => computeDistanceAndLock(t).open).length;
+      const mineTotal = state.traces.filter((t) => t.mine).length;
+      const list = state.traces
+        .map((t) => ({ t, ...computeDistanceAndLock(t) }))
+        .filter(({ t }) => {
+          const catOk = state.filterCat === 'all' || t.category === state.filterCat;
+          const q = state.searchQ;
+          const qOk = !q || t.title.toLowerCase().includes(q) || t.placeLabel.toLowerCase().includes(q) || t.proof.sealId.toLowerCase().includes(q);
+          return catOk && qOk;
+        })
         .sort((a, b) => a.dist - b.dist);
 
       el.innerHTML = `
+        <div class="kpi-grid">
+          <div class="kpi"><div class="kpi-val ok">${unlockedTotal}</div><div class="kpi-label">متاح الآن</div></div>
+          <div class="kpi"><div class="kpi-val">${state.traces.length}</div><div class="kpi-label">إجمالي الآثار</div></div>
+          <div class="kpi"><div class="kpi-val accent">${mineTotal}</div><div class="kpi-label">أختامي</div></div>
+        </div>
+
         <section class="card">
           <div class="row">
-            <h2 class="title" style="font-size:15px">رادار القرب الحي</h2>
-            <span class="mono" style="color:var(--ok)">${unlockedCount} / ${traces.length} مفتوح</span>
-          </div>
-          ${radarSvgMarkup()}
-          <div>
-            <div class="row">
-              <span class="muted">حرّك لتقترب من الآثار وتفتحها</span>
-              <span id="walkVal" class="mono" style="color:var(--accent)">${walkPos} م</span>
+            <div class="stack-xs">
+              <h2 class="h2">رادار القرب الحي</h2>
+              <span class="muted">اضغط على أي نقطة لفتح الأثر</span>
             </div>
-            <input id="walkSlider" type="range" min="0" max="120" value="${walkPos}" />
+            <span class="badge ${unlockedTotal > 0 ? 'ok' : 'warn'}">${unlockedTotal} مفتوح</span>
           </div>
-          <button type="button" id="gpsBtn" class="btn ghost" style="min-height:40px;font-size:13px">
-            استخدام موقع GPS الحقيقي من الهاتف
+          ${radarSvg()}
+          <div class="stack-xs">
+            <div class="row">
+              <span class="muted">حركتك على الشارع (محاكاة فورية)</span>
+              <span id="walkVal" class="mono" style="color:var(--accent)">${state.walkPos} م</span>
+            </div>
+            <input id="walkSlider" type="range" min="0" max="120" value="${state.walkPos}" aria-label="حركتك على الشارع بالأمتار" />
+          </div>
+          <button type="button" id="gpsBtn" class="btn sm ghost full">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>
+            <span>${state.userGps ? 'تحديث موقع GPS الحقيقي' : 'استخدام موقع GPS الحقيقي'}</span>
           </button>
         </section>
 
-        <input id="searchBox" type="search" value="${esc(searchQ)}" placeholder="ابحث بالمكان أو العنوان أو رقم الختم..." />
+        <input id="searchBox" type="search" value="${esc(state.searchQ)}" placeholder="ابحث بالمكان أو العنوان أو رقم الختم..." aria-label="بحث في الآثار" />
 
-        <div class="chips">
+        <div class="chips" role="tablist" aria-label="تصفية التصنيفات">
           ${[['all', 'الكل'], ...Object.entries(CAT_LABELS)].map(([k, lbl]) => `
-            <button type="button" data-cat="${k}" class="chip ${filterCat === k ? 'active' : ''}">${esc(lbl)}</button>
+            <button type="button" data-cat="${k}" class="chip ${state.filterCat === k ? 'active' : ''}">${esc(lbl)}</button>
           `).join('')}
         </div>
 
         ${list.length === 0 ? `
           <section class="card" style="text-align:center;padding:28px 16px">
-            <div class="title">لا توجد نتائج مطابقة</div>
-            <button type="button" id="clearFilters" class="btn ghost">مسح التصفية</button>
-          </section>` : list.map((t) => {
-            const open = t.dist <= t.radiusM;
-            return `<button type="button" class="card trace-card ${open ? 'ok' : ''}" data-open="${esc(t.id)}">
-              <div class="row">
-                <span class="badge ${open ? 'ok' : 'warn'}">${open ? 'متاح للفتح' : `اقترب ${t.radiusM} م`}</span>
-                <span class="mono">${t.dist} م</span>
-              </div>
-              <div style="font-size:12px;color:var(--accent);font-weight:600">${esc(CAT_LABELS[t.category])}</div>
-              <div class="title">${esc(t.title)}</div>
-              <p class="sub">${esc(open ? t.body : t.teaser)}</p>
-              <div class="divider"></div>
-              <div class="row">
-                <span class="muted">${esc(t.placeLabel)}</span>
-                <span class="mono muted">${esc(shortHash(t.hash))}</span>
-              </div>
-            </button>`;
-          }).join('')}
-        <p class="notice">
-          هذا رابط الويب/PWA التفاعلي المباشر للعمل على الهاتف فورًا (يُحفظ محليًا على جهازك). لإضافة أيقونة على الشاشة الرئيسية اضغط «مشاركة ← إضافة للشاشة الرئيسية».
-        </p>`;
+            <h3 class="h3">لا توجد نتائج مطابقة</h3>
+            <p class="muted">جرّب مسح نص البحث أو اختيار تصنيف آخر.</p>
+            <button type="button" id="clearFilters" class="btn ghost sm">مسح التصفية</button>
+          </section>` : list.map(({ t, dist, open }) => {
+            const pct = open ? 100 : Math.max(8, Math.round((t.radiusM / Math.max(dist, t.radiusM + 1)) * 100));
+            return `
+              <button type="button" class="card trace-card ${open ? 'unlocked' : ''}" data-open="${esc(t.id)}">
+                <div class="row">
+                  <span class="badge ${open ? 'ok' : 'warn'}">${open ? 'متاح للفتح الآن' : `اقترب لنطاق ${t.radiusM} م`}</span>
+                  <span class="mono" style="color:${open ? 'var(--ok)' : 'var(--text)'}">${dist} م</span>
+                </div>
+                <div class="stack-xs">
+                  <div class="muted" style="color:var(--accent)">${esc(CAT_LABELS[t.category])} • ${timeAgoAr(t.capturedAtIso)}</div>
+                  <div class="h3">${esc(t.title)}</div>
+                  <p class="sub">${esc(open ? t.body : t.teaser)}</p>
+                </div>
+                <div class="prox-bar-track" aria-hidden="true">
+                  <div class="prox-bar-fill ${open ? 'open' : ''}" style="width:${pct}%"></div>
+                </div>
+                <div class="row">
+                  <span class="muted">${esc(t.placeLabel)}</span>
+                  <span class="mono muted">${esc(shortHash(t.proof.canonicalHash))}</span>
+                </div>
+              </button>`;
+          }).join('')}`;
 
       document.getElementById('walkSlider').oninput = (e) => {
-        walkPos = Number(e.target.value);
-        gpsLabel = null;
-        document.getElementById('walkVal').textContent = walkPos + ' م';
+        state.walkPos = Number(e.target.value);
+        state.userGps = null;
         updateChrome();
         renderRadar(el);
         const s = document.getElementById('walkSlider');
         if (s) s.focus();
       };
       document.getElementById('gpsBtn').onclick = () => {
-        if (!navigator.geolocation) { toast('المتصفح لا يدعم GPS'); return; }
-        toast('جارٍ قراءة موقعك...');
+        if (!navigator.geolocation) { toast('متصفحك لا يدعم GPS'); return; }
+        toast('جارٍ التقاط موقعك الحقيقي...');
         navigator.geolocation.getCurrentPosition(
-          (pos) => {
-            gpsLabel = `${pos.coords.latitude.toFixed(4)}, ${pos.coords.longitude.toFixed(4)}`;
-            updateChrome();
-            toast('تم التقاط موقعك الحقيقي');
+          async (pos) => {
+            state.userGps = {
+              lat: pos.coords.latitude,
+              lng: pos.coords.longitude,
+              accuracyMeters: pos.coords.accuracy || 10,
+            };
+            if (state.isRemoteConnected) await syncFromRemote();
+            toast('تم تحديث موقعك الحقيقي');
+            render();
           },
-          () => toast('تم رفض إذن الموقع — استخدم الشريط للمحاكاة'),
-          { enableHighAccuracy: true, timeout: 7000 }
+          () => toast('لم يُسمح بالموقع — يمكنك استخدام الشريط'),
+          { enableHighAccuracy: true, timeout: 8000 }
         );
       };
       document.getElementById('searchBox').oninput = (e) => {
-        searchQ = e.target.value.trim().toLowerCase();
+        state.searchQ = e.target.value.trim().toLowerCase();
         renderRadar(el);
         const b = document.getElementById('searchBox');
         if (b) { b.focus(); b.setSelectionRange(b.value.length, b.value.length); }
       };
-      el.querySelectorAll('[data-cat]').forEach((b) => b.onclick = () => { filterCat = b.dataset.cat; renderRadar(el); });
-      el.querySelectorAll('[data-open]').forEach((b) => b.onclick = () => { detailId = b.dataset.open; renderRadar(el); });
-      el.querySelectorAll('[data-pin]').forEach((g) => g.onclick = () => { detailId = g.dataset.pin; renderRadar(el); });
+      el.querySelectorAll('[data-cat]').forEach((b) => (b.onclick = () => { state.filterCat = b.dataset.cat; renderRadar(el); }));
+      el.querySelectorAll('[data-open]').forEach((b) => (b.onclick = () => { state.detailId = b.dataset.open; renderRadar(el); }));
+      el.querySelectorAll('[data-pin]').forEach((g) => (g.onclick = () => { state.detailId = g.dataset.pin; renderRadar(el); }));
       const cf = document.getElementById('clearFilters');
-      if (cf) cf.onclick = () => { filterCat = 'all'; searchQ = ''; renderRadar(el); };
+      if (cf) cf.onclick = () => { state.filterCat = 'all'; state.searchQ = ''; renderRadar(el); };
     }
 
     function renderSeal(el) {
+      if (state.sealReceipt) {
+        const r = state.sealReceipt;
+        el.innerHTML = `
+          <section class="card ok" style="text-align:center;padding:24px 18px;align-items:center">
+            <img src="./icon.svg" alt="" width="60" height="60" style="border-radius:16px"/>
+            <span class="badge ok">${r.synced ? 'تم الختم والنشر للجميع' : 'تم الختم وحُفظ على جهازك'}</span>
+            <h2 class="h1" style="font-size:21px">تم ختم أثرك بنجاح</h2>
+            <p class="sub">${esc(r.trace.title)}</p>
+            <div class="hash-box" style="width:100%;text-align:right">
+              <span class="muted">رقم الختم</span>
+              <span class="hash-val">${esc(r.trace.proof.sealId)}</span>
+            </div>
+            <div class="hash-box" style="width:100%;text-align:right">
+              <span class="muted">SHA-256</span>
+              <span class="hash-val">${esc(r.trace.proof.canonicalHash)}</span>
+            </div>
+            <div class="row-wrap" style="width:100%">
+              <button type="button" id="receiptViewBtn" class="btn primary" style="flex:1">عرضه في الرادار</button>
+              <button type="button" id="receiptNewBtn" class="btn ghost sm">ختم جديد</button>
+            </div>
+          </section>`;
+        document.getElementById('receiptViewBtn').onclick = () => {
+          state.detailId = r.trace.id;
+          state.sealReceipt = null;
+          state.tab = 'radar';
+          render();
+        };
+        document.getElementById('receiptNewBtn').onclick = () => {
+          state.sealReceipt = null;
+          renderSeal(el);
+        };
+        return;
+      }
+
+      const f = state.sealForm;
+      const step1Done = Boolean(state.capturedData || f.body.trim().length >= 10);
+      const step2Done = f.title.trim().length >= 5 && f.body.trim().length >= 10;
+
       el.innerHTML = `
+        <div class="stepper">
+          <div class="step-item ${step1Done ? 'done' : 'active'}">1. التقاط حي</div>
+          <div class="step-item ${step2Done ? 'done' : (step1Done ? 'active' : '')}">2. تفاصيل الأثر</div>
+          <div class="step-item ${step2Done ? 'active' : ''}">3. الختم</div>
+        </div>
+
         <section class="card">
-          <h2 class="title">ختم أثر حي في موقعك (${walkPos} م)</h2>
-          <p class="sub">التقاط حي فقط بالكاميرا أو كتابة مباشرة — لا يوجد زر رفع من المعرض أو فلاتر AI.</p>
-
-          <div id="camSection" class="cam-wrap hidden">
-            <video id="camVideo" autoplay playsinline muted></video>
-          </div>
-          ${capturedPhotoData ? `
-            <div class="cam-wrap"><img src="${capturedPhotoData}" alt="اللقطة الحيّة" /></div>
-            <div class="badge ok">بصمة الصورة SHA-256: <span class="mono">${esc(shortHash(capturedPhotoHash))}</span></div>
-          ` : ''}
-          <div class="row-wrap">
-            <button type="button" id="openCamBtn" class="btn" style="flex:1">فتح الكاميرا الحيّة</button>
-            <button type="button" id="snapBtn" class="btn primary hidden" style="flex:1">التقاط وختم</button>
+          <div class="row">
+            <h2 class="h2">أستوديو الختم الحي</h2>
+            <span class="badge warn">ممنوع المعرض</span>
           </div>
 
-          <input id="sealTitle" type="text" placeholder="عنوان الأثر (5 أحرف على الأقل)" />
-          <textarea id="sealBody" placeholder="اكتب الحقيقة التي تراها هنا الآن (10 أحرف على الأقل)..."></textarea>
-          <div class="row-wrap">
-            <select id="sealCat" style="flex:1">
-              <option value="warning">تحذير مكان</option>
-              <option value="secret">سر المكان</option>
-              <option value="witness">شهادة حدث</option>
-              <option value="moment">لحظة حيّة</option>
-            </select>
-            <select id="sealRadius" style="flex:1">
-              <option value="25">نطاق الفتح: 25 م</option>
-              <option value="50">نطاق الفتح: 50 م</option>
-              <option value="100">نطاق الفتح: 100 م</option>
-            </select>
+          <div class="cam-frame">
+            ${state.capturedData ? `
+              <img src="${state.capturedData}" alt="لقطة حيّة" />
+              <div class="reticle"></div>
+            ` : state.camStream ? `
+              <video id="camVideo" autoplay playsinline muted></video>
+              <div class="reticle"></div>
+            ` : `
+              <div class="cam-empty">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#F5A623" stroke-width="1.8"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                <div class="h3">كاميرا حيّة اختيارية</div>
+                <div class="muted">تُشفّر الصورة لحظة التقاطها ببصمة SHA-256</div>
+              </div>
+            `}
           </div>
+
+          ${state.capturedHash ? `<span class="badge ok">بصمة اللقطة: <span class="mono">${esc(shortHash(state.capturedHash))}</span></span>` : ''}
+
+          <div class="row-wrap">
+            ${state.camStream
+              ? `<button type="button" id="snapBtn" class="btn primary full">التقاط وختم الصورة الآن</button>`
+              : `<button type="button" id="openCamBtn" class="btn full">${state.capturedData ? 'إعادة التقاط صورة حيّة' : 'فتح الكاميرا الحيّة'}</button>`}
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="field">
+            <label for="sealTitle">عنوان الأثر (5 أحرف على الأقل)</label>
+            <input id="sealTitle" type="text" value="${esc(f.title)}" placeholder="مثال: ضغط المياه ضعيف في الدور الرابع" />
+          </div>
+
+          <div class="field">
+            <label for="sealPlace">وصف المكان (اختياري)</label>
+            <input id="sealPlace" type="text" value="${esc(f.place)}" placeholder="مثال: مدخل العمارة الشرقي — العليا" />
+          </div>
+
+          <div class="field">
+            <label for="sealBody">محتوى الشهادة أو التحذير (10 أحرف على الأقل)</label>
+            <textarea id="sealBody" placeholder="اكتب ما تراه الآن بصدق... لن يُفتح إلا لمن يقف في نطاقك.">${esc(f.body)}</textarea>
+          </div>
+
+          <div class="field">
+            <label>التصنيف</label>
+            <div class="seg-grid">
+              ${Object.entries(CAT_LABELS).map(([k, lbl]) => `
+                <button type="button" data-scat="${k}" class="seg-btn ${f.category === k ? 'active' : ''}">${esc(lbl)}</button>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="field">
+            <label>نطاق الفتح الجغرافي</label>
+            <div class="seg-grid-3">
+              ${[25, 50, 100].map((r) => `
+                <button type="button" data-srad="${r}" class="seg-btn mono ${Number(f.radius) === r ? 'active' : ''}">${r} م</button>
+              `).join('')}
+            </div>
+          </div>
+
           <div id="sealErr" class="badge err hidden"></div>
-          <button type="button" id="doSealBtn" class="btn primary full">ختم الأثر ببصمة SHA-256 الآن</button>
+          <button type="button" id="doSealBtn" class="btn primary full">
+            ${state.isRemoteConnected ? 'ختم ونشر الأثر للجميع' : 'ختم الأثر ببصمة SHA-256'}
+          </button>
         </section>`;
 
-      document.getElementById('openCamBtn').onclick = async () => {
-        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-          toast('الكاميرا غير مدعومة في هذا المتصفح');
-          return;
-        }
-        try {
-          stopCamera();
-          activeStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: false });
-          const v = document.getElementById('camVideo');
-          v.srcObject = activeStream;
-          document.getElementById('camSection').classList.remove('hidden');
-          document.getElementById('snapBtn').classList.remove('hidden');
-          document.getElementById('openCamBtn').classList.add('hidden');
-        } catch {
-          toast('تم رفض إذن الكاميرا — يمكنك الختم بالنص مباشرة');
-        }
-      };
-
-      document.getElementById('snapBtn').onclick = async () => {
+      if (state.camStream) {
         const v = document.getElementById('camVideo');
-        const c = document.createElement('canvas');
-        c.width = Math.min(960, v.videoWidth || 640);
-        c.height = Math.round(c.width * ((v.videoHeight || 480) / (v.videoWidth || 640)));
-        c.getContext('2d').drawImage(v, 0, 0, c.width, c.height);
-        capturedPhotoData = c.toDataURL('image/jpeg', 0.7);
-        capturedPhotoHash = await sha256Hex(capturedPhotoData);
-        stopCamera();
-        toast('تم التقاط الصورة وتشفير بصمتها');
-        renderSeal(el);
-      };
+        if (v) v.srcObject = state.camStream;
+        document.getElementById('snapBtn').onclick = async () => {
+          const c = document.createElement('canvas');
+          c.width = Math.min(960, v.videoWidth || 640);
+          c.height = Math.round(c.width * ((v.videoHeight || 480) / (v.videoWidth || 640)));
+          c.getContext('2d').drawImage(v, 0, 0, c.width, c.height);
+          state.capturedData = c.toDataURL('image/jpeg', 0.72);
+          state.capturedHash = await sha256Hex(state.capturedData);
+          stopCamera();
+          toast('تم التقاط الصورة وتشفير بصمتها');
+          renderSeal(el);
+        };
+      } else {
+        document.getElementById('openCamBtn').onclick = async () => {
+          if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+            toast('الكاميرا غير مدعومة في هذا المتصفح');
+            return;
+          }
+          try {
+            state.camStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: false });
+            renderSeal(el);
+          } catch {
+            toast('تم رفض إذن الكاميرا — يمكنك الختم بالنص مباشرة');
+          }
+        };
+      }
+
+      document.getElementById('sealTitle').oninput = (e) => { state.sealForm.title = e.target.value; };
+      document.getElementById('sealPlace').oninput = (e) => { state.sealForm.place = e.target.value; };
+      document.getElementById('sealBody').oninput = (e) => { state.sealForm.body = e.target.value; };
+      el.querySelectorAll('[data-scat]').forEach((b) => (b.onclick = () => { state.sealForm.category = b.dataset.scat; renderSeal(el); }));
+      el.querySelectorAll('[data-srad]').forEach((b) => (b.onclick = () => { state.sealForm.radius = Number(b.dataset.srad); renderSeal(el); }));
 
       document.getElementById('doSealBtn').onclick = async () => {
-        const title = document.getElementById('sealTitle').value.trim();
-        const body = document.getElementById('sealBody').value.trim();
+        const title = state.sealForm.title.trim();
+        const body = state.sealForm.body.trim();
         const err = document.getElementById('sealErr');
         if (title.length < 5 || body.length < 10) {
           err.textContent = 'اكتب عنوانًا من 5 أحرف ومحتوى من 10 أحرف على الأقل.';
@@ -626,77 +1557,154 @@
         btn.disabled = true;
         btn.textContent = 'جارٍ التشفير والختم…';
 
-        const draft = {
-          id: 'u-' + Date.now(),
-          title,
-          category: document.getElementById('sealCat').value,
-          mediaType: capturedPhotoData ? 'photo' : 'note',
-          teaser: 'أثر مختوم حي ينتظرك عند الاقتراب من النقطة.',
-          body,
-          placeLabel: gpsLabel ? `موقع GPS (${gpsLabel})` : `نقطة مختومة عند ${walkPos} م`,
-          coords: gpsLabel || `24.${(713600 + walkPos * 9).toString()}, 46.675300`,
-          anchorM: walkPos,
-          radiusM: Number(document.getElementById('sealRadius').value),
-          capturedAtIso: new Date().toISOString(),
-          photoData: capturedPhotoData,
-          photoHash: capturedPhotoHash,
+        const loc = state.userGps || {
+          lat: Number((DEFAULT_ORIGIN.lat + state.walkPos * 0.000009).toFixed(6)),
+          lng: DEFAULT_ORIGIN.lng,
+          accuracyMeters: 8,
         };
-        const proof = await sealCanonical(draft);
-        traces.unshift({ ...draft, ...proof });
-        saveLocal();
-        capturedPhotoData = null;
-        capturedPhotoHash = null;
-        verifyId = draft.id;
-        verifyBody = draft.body;
-        verifyRes = null;
-        toast('تم ختم الأثر بنجاح: ' + proof.sealId);
-        tab = 'radar';
-        detailId = draft.id;
-        render();
+        const fullBody = state.capturedHash
+          ? `${body}\n[بصمة الصورة الحيّة: ${shortHash(state.capturedHash)}]`
+          : body;
+        const draft = {
+          title,
+          category: state.sealForm.category,
+          mediaType: state.capturedData ? 'photo' : 'note',
+          teaser: `أثر ${CAT_LABELS[state.sealForm.category]} مختوم بالحضور الحي — اقترب لفتحه.`,
+          body: fullBody,
+          placeLabel: state.sealForm.place.trim() || (state.userGps ? 'موقع GPS حي' : `نقطة مختومة عند ${state.walkPos} م`),
+          author: config.nickname || 'مستخدم موثّق',
+          location: loc,
+          anchorM: state.walkPos,
+          radiusM: state.sealForm.radius,
+          expiry: state.sealForm.expiry,
+          capturedAtIso: new Date().toISOString(),
+          photoData: state.capturedData,
+          photoHash: state.capturedHash,
+        };
+
+        const proof = await createCanonicalProof(draft);
+        const record = { ...draft, id: proof.sealId, proof, unlockedRemote: true, mine: true };
+
+        let synced = false;
+        if (state.isRemoteConnected && normalizeUrl(config.apiUrl)) {
+          try {
+            const res = await fetch(`${normalizeUrl(config.apiUrl)}/v1/traces`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', 'Idempotency-Key': proof.sealId },
+              body: JSON.stringify({
+                title: record.title,
+                category: record.category,
+                mediaType: record.mediaType,
+                teaser: record.teaser,
+                body: record.body,
+                placeLabel: record.placeLabel,
+                location: record.location,
+                unlockRadiusMeters: record.radiusM,
+                expiry: record.expiry,
+                proof: record.proof,
+              }),
+            });
+            if (res.ok) {
+              synced = true;
+              record.isRemote = true;
+            }
+          } catch {
+            synced = false;
+          }
+        }
+
+        state.traces.unshift(record);
+        saveLocalTraces();
+        state.verifyId = record.id;
+        state.verifyBody = record.body;
+        state.verifyRes = null;
+        state.capturedData = null;
+        state.capturedHash = null;
+        state.sealForm = { title: '', body: '', place: '', category: 'warning', radius: 25, expiry: '7d' };
+        state.sealReceipt = { trace: record, synced };
+        toast(synced ? 'تم النشر للجميع بنجاح' : 'تم ختم الأثر بنجاح');
+        renderSeal(el);
       };
     }
 
     function renderVerify(el) {
-      const sel = traces.find((x) => x.id === verifyId) || traces[0];
-      if (!sel) return;
-      if (!verifyBody) verifyBody = sel.body;
+      const sel = state.traces.find((x) => x.id === state.verifyId) || state.traces[0];
+      if (!sel) {
+        el.innerHTML = `<section class="card" style="text-align:center"><h2 class="h2">لا توجد آثار للفحص بعد</h2></section>`;
+        return;
+      }
+      if (!state.verifyBody) state.verifyBody = sel.body || sel.teaser;
 
       el.innerHTML = `
         <section class="card">
-          <h2 class="title">مختبر كشف التلاعب (SHA-256)</h2>
-          <p class="sub">اختر أي أثر، غيّر حرفًا واحدًا فقط في النص، واضغط «تحقق».</p>
+          <div class="row">
+            <h2 class="h2">مختبر كشف التلاعب</h2>
+            <span class="badge neutral mono">SHA-256</span>
+          </div>
+          <p class="sub">اختبر بنفسك قوة الختم: اضغط <strong>«جرّب التلاعب بحرف»</strong> وشاهد البصمة تتغيّر كليًا في أجزاء من الثانية.</p>
+
           <div class="chips">
-            ${traces.map((t) => `<button type="button" data-vsel="${esc(t.id)}" class="chip mono ${t.id === sel.id ? 'active' : ''}">${esc(t.sealId)}</button>`).join('')}
+            ${state.traces.slice(0, 10).map((t) => `
+              <button type="button" data-vsel="${esc(t.id)}" class="chip mono ${t.id === sel.id ? 'active' : ''}">${esc(t.proof.sealId)}</button>
+            `).join('')}
           </div>
+
           <div class="divider"></div>
-          <div class="title" style="font-size:15px">${esc(sel.title)}</div>
-          <div class="muted">البصمة الأصلية</div>
-          <div class="mono" style="word-break:break-all">${esc(sel.hash)}</div>
-          <textarea id="vInput">${esc(verifyBody)}</textarea>
-          <div class="row-wrap">
-            <button type="button" id="vRunBtn" class="btn primary" style="flex:1">تحقق من سلامة الختم</button>
-            <button type="button" id="vResetBtn" class="btn ghost">الأصل</button>
+
+          <div class="h3">${esc(sel.title)}</div>
+
+          <div class="hash-box">
+            <span class="muted">البصمة الأصلية المختومة</span>
+            <span class="hash-val">${esc(sel.proof.canonicalHash)}</span>
           </div>
-          ${verifyRes ? `
-            <div class="card ${verifyRes.ok ? 'ok' : 'err'}" style="background:var(--bg)">
-              <span class="badge ${verifyRes.ok ? 'ok' : 'err'}">${verifyRes.ok ? 'أصيل 100% — مطابق للبصمة' : 'تحذير: تم التلاعب بالمحتوى!'}</span>
-              <div class="muted">البصمة المحسوبة الآن</div>
-              <div class="mono" style="word-break:break-all">${esc(verifyRes.hash)}</div>
+
+          <div class="field">
+            <label for="vInput">المحتوى محل الفحص</label>
+            <textarea id="vInput">${esc(state.verifyBody)}</textarea>
+          </div>
+
+          <div class="row-wrap">
+            <button type="button" id="vRunBtn" class="btn primary" style="flex:1">تحقق من السلامة</button>
+            <button type="button" id="vTamperBtn" class="btn danger sm">جرّب التلاعب بحرف</button>
+            <button type="button" id="vResetBtn" class="btn ghost sm">الأصل</button>
+          </div>
+
+          ${state.verifyRes ? `
+            <div class="card raised ${state.verifyRes.ok ? 'ok' : 'err'}">
+              <span class="badge ${state.verifyRes.ok ? 'ok' : 'err'}">
+                ${state.verifyRes.ok ? 'أصيل 100% — مطابق للبصمة' : 'تحذير: تم التلاعب بالمحتوى!'}
+              </span>
+              <div class="hash-box">
+                <span class="muted">البصمة المحسوبة الآن</span>
+                <span class="hash-val" style="color:${state.verifyRes.ok ? 'var(--ok)' : 'var(--err)'}">${esc(state.verifyRes.hash)}</span>
+              </div>
             </div>` : ''}
         </section>`;
 
-      el.querySelectorAll('[data-vsel]').forEach((b) => b.onclick = () => {
-        verifyId = b.dataset.vsel;
-        const next = traces.find((x) => x.id === verifyId);
-        verifyBody = next ? next.body : '';
-        verifyRes = null;
+      el.querySelectorAll('[data-vsel]').forEach((b) => (b.onclick = () => {
+        state.verifyId = b.dataset.vsel;
+        const next = state.traces.find((x) => x.id === state.verifyId);
+        state.verifyBody = next ? (next.body || next.teaser) : '';
+        state.verifyRes = null;
         renderVerify(el);
-      });
-      document.getElementById('vInput').oninput = (e) => { verifyBody = e.target.value; };
-      document.getElementById('vResetBtn').onclick = () => { verifyBody = sel.body; verifyRes = null; renderVerify(el); };
-      document.getElementById('vRunBtn').onclick = async () => {
-        const res = await sealCanonical({ ...sel, body: verifyBody });
-        verifyRes = { ok: res.hash === sel.hash, hash: res.hash };
+      }));
+
+      const runCheck = async () => {
+        const res = await createCanonicalProof({ ...sel, body: state.verifyBody });
+        state.verifyRes = { ok: res.canonicalHash === sel.proof.canonicalHash, hash: res.canonicalHash };
+        renderVerify(el);
+      };
+
+      document.getElementById('vInput').oninput = (e) => { state.verifyBody = e.target.value; };
+      document.getElementById('vRunBtn').onclick = runCheck;
+      document.getElementById('vTamperBtn').onclick = () => {
+        const orig = sel.body || sel.teaser;
+        state.verifyBody = state.verifyBody === orig ? orig + '!' : state.verifyBody.slice(0, -1);
+        void runCheck();
+      };
+      document.getElementById('vResetBtn').onclick = () => {
+        state.verifyBody = sel.body || sel.teaser;
+        state.verifyRes = null;
         renderVerify(el);
       };
     }
@@ -704,17 +1712,124 @@
     function render() {
       updateChrome();
       const el = document.getElementById('screen');
-      if (tab !== 'seal') stopCamera();
-      if (tab === 'radar') renderRadar(el);
-      else if (tab === 'seal') renderSeal(el);
+      if (state.tab !== 'seal') stopCamera();
+      if (state.sharedCert) {
+        renderSharedCertificate(el, state.sharedCert);
+        return;
+      }
+      if (state.tab === 'radar') renderRadar(el);
+      else if (state.tab === 'seal') renderSeal(el);
       else renderVerify(el);
     }
 
-    document.querySelectorAll('.nav button').forEach((b) => {
-      b.onclick = () => { tab = b.dataset.tab; detailId = null; render(); };
-    });
+    function openSettings() {
+      document.getElementById('nickInput').value = config.nickname || '';
+      document.getElementById('apiUrlInput').value = config.apiUrl || '';
+      document.getElementById('apiTestMsg').classList.add('hidden');
+      document.getElementById('settingsModal').classList.remove('hidden');
+    }
 
-    loadInitial().then(render);
+    function closeSettings() {
+      config.nickname = document.getElementById('nickInput').value.trim();
+      saveConfig();
+      document.getElementById('settingsModal').classList.add('hidden');
+    }
+
+    // Bind persistent chrome
+    document.querySelectorAll('.nav button').forEach((b) => {
+      b.onclick = () => {
+        state.sharedCert = null;
+        state.detailId = null;
+        state.tab = b.dataset.tab;
+        render();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      };
+    });
+    document.getElementById('brandHomeBtn').onclick = () => {
+      state.sharedCert = null;
+      state.detailId = null;
+      state.tab = 'radar';
+      render();
+    };
+    document.getElementById('modePill').onclick = openSettings;
+    document.getElementById('openSettingsBtn').onclick = openSettings;
+    document.getElementById('closeSettingsBtn').onclick = closeSettings;
+    document.getElementById('settingsModal').onclick = (e) => {
+      if (e.target.id === 'settingsModal') closeSettings();
+    };
+    document.getElementById('startAppBtn').onclick = () => {
+      config.onboarded = true;
+      saveConfig();
+      document.getElementById('onboardModal').classList.add('hidden');
+    };
+    document.getElementById('showIntroBtn').onclick = () => {
+      closeSettings();
+      document.getElementById('onboardModal').classList.remove('hidden');
+    };
+    document.getElementById('connectApiBtn').onclick = async () => {
+      const raw = document.getElementById('apiUrlInput').value;
+      const url = normalizeUrl(raw);
+      const msg = document.getElementById('apiTestMsg');
+      msg.classList.remove('hidden');
+      if (!url) {
+        msg.style.color = 'var(--err)';
+        msg.textContent = 'أدخل رابط خادم صالح يبدأ بـ https:// أو http://';
+        return;
+      }
+      msg.style.color = 'var(--text-2)';
+      msg.textContent = 'جارٍ فحص الخادم...';
+      try {
+        const res = await fetch(`${url}/health`);
+        if (!res.ok) throw new Error('status ' + res.status);
+        const h = await res.json();
+        config.apiUrl = url;
+        saveConfig();
+        await syncFromRemote();
+        msg.style.color = 'var(--ok)';
+        msg.textContent = `تم الاتصال بنجاح (${h.stats?.visibleTraces ?? 0} أثر مشترك).`;
+        toast('أصبحت الآن متصلًا بالسيرفر المشترك للجميع');
+        render();
+      } catch {
+        msg.style.color = 'var(--err)';
+        msg.textContent = 'تعذّر الوصول للخادم. تأكد من الرابط وتشغيل السيرفر.';
+      }
+    };
+    document.getElementById('disconnectApiBtn').onclick = async () => {
+      config.apiUrl = '';
+      state.isRemoteConnected = false;
+      saveConfig();
+      await loadLocalTraces();
+      toast('تم التحويل للوضع المحلي');
+      closeSettings();
+      render();
+    };
+    document.getElementById('resetDataBtn').onclick = async () => {
+      localStorage.removeItem(STORAGE_TRACES);
+      state.traces = await buildSeedTraces();
+      saveLocalTraces();
+      state.detailId = null;
+      state.verifyId = state.traces[0]?.id || null;
+      state.verifyBody = state.traces[0]?.body || '';
+      state.verifyRes = null;
+      toast('تمت إعادة تعيين البيانات المحلية');
+      closeSettings();
+      render();
+    };
+
+    (async function init() {
+      loadConfig();
+      state.sharedCert = decodeSharePayload();
+      await loadLocalTraces();
+      if (config.apiUrl) {
+        await syncFromRemote();
+      }
+      state.verifyId = state.traces[0]?.id || null;
+      state.verifyBody = state.traces[0]?.body || '';
+      if (!config.onboarded && !state.sharedCert) {
+        document.getElementById('onboardModal').classList.remove('hidden');
+      }
+      render();
+    })();
   </script>
 </body>
 </html>

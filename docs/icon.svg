@@ -1,8 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" rx="112" fill="#0B0F17"/>
-  <circle cx="256" cy="256" r="168" fill="none" stroke="#253046" stroke-width="14" stroke-dasharray="18 14"/>
-  <circle cx="256" cy="256" r="112" fill="none" stroke="#F59E0B" stroke-width="18" stroke-opacity="0.55"/>
-  <circle cx="256" cy="256" r="56" fill="#F59E0B" fill-opacity="0.22" stroke="#F59E0B" stroke-width="16"/>
-  <circle cx="256" cy="256" r="20" fill="#F59E0B"/>
-  <path d="M256 64v38M256 410v38M64 256h38M410 256h38" stroke="#F59E0B" stroke-width="14" stroke-linecap="round"/>
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#F5A623" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#06090F" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" rx="116" fill="#06090F"/>
+  <circle cx="256" cy="256" r="210" fill="url(#glow)"/>
+  <polygon points="256,56 397,115 456,256 397,397 256,456 115,397 56,256 115,115" fill="#0D121D" stroke="#F5A623" stroke-width="14" stroke-linejoin="round"/>
+  <circle cx="256" cy="256" r="136" fill="none" stroke="#32415E" stroke-width="10" stroke-dasharray="16 14"/>
+  <circle cx="256" cy="256" r="88" fill="none" stroke="#F5A623" stroke-width="14" stroke-opacity="0.72"/>
+  <path d="M256 112v28M256 372v28M112 256h28M372 256h28" stroke="#F5A623" stroke-width="12" stroke-linecap="round"/>
+  <circle cx="256" cy="256" r="30" fill="#F5A623"/>
+  <circle cx="256" cy="256" r="11" fill="#06090F"/>
 </svg>

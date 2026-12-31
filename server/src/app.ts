@@ -151,6 +151,13 @@ export function createAtharServer(deps: AppDependencies): http.Server {
     const pathname = url.pathname;
 
     try {
+      // Avoid harmless 404 console noise when browsers request a favicon
+      if (req.method === 'GET' && pathname === '/favicon.ico') {
+        res.statusCode = 204;
+        res.end();
+        return;
+      }
+
       // GET /health
       if (req.method === 'GET' && pathname === '/health') {
         sendJson(res, 200, {

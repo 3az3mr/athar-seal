@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: athar-seal-api
+    runtime: docker
+    plan: free
+    region: frankfurt
+    healthCheckPath: /health
+    envVars:
+      - key: PORT
+        value: "4040"
+      - key: HOST
+        value: "0.0.0.0"
+      - key: DB_PATH
+        value: "/data/athar-seal.sqlite"
+      - key: ALLOWED_ORIGINS
+        value: "https://3az3mr.github.io"
+      - key: RATE_LIMIT_PER_MIN
+        value: "90"
+      - key: REPORT_HIDE_THRESHOLD
+        value: "3"
+# For persistent SQLite storage across restarts/deploys, upgrade plan to "starter"
+# and uncomment the disk block below:
+#    disk:
+#      name: athar-data
+#      mountPath: /data
+#      sizeGB: 1
