@@ -43,12 +43,12 @@ export function renderProofCertificateHtml(trace: TraceRecord, isHidden: boolean
     <h1>${escapeHtml(trace.title)}</h1>
     <p>${escapeHtml(trace.teaser)}</p>
     <dl>
-      <div><dt>رقم الختم</dt><dd>${escapeHtml(trace.proof.sealId)}</dd></div>
+      <div><dt>رقم الختم</dt><dd dir="ltr">${escapeHtml(trace.proof.sealId)}</dd></div>
       <div><dt>المكان</dt><dd>${escapeHtml(trace.placeLabel)}</dd></div>
-      <div><dt>الإحداثيات (نطاق الفتح ${trace.unlockRadiusMeters} م)</dt><dd>${trace.location.lat.toFixed(6)}, ${trace.location.lng.toFixed(6)}</dd></div>
-      <div><dt>وقت الالتقاط الحي</dt><dd>${escapeHtml(trace.proof.capturedAtIso)}</dd></div>
-      <div><dt>البصمة المعيارية (SHA-256)</dt><dd>${escapeHtml(trace.proof.canonicalHash)}</dd></div>
-      <div><dt>بصمة المحتوى (SHA-256)</dt><dd>${escapeHtml(trace.proof.contentHash)}</dd></div>
+      <div><dt>الإحداثيات (نطاق الفتح ${trace.unlockRadiusMeters} م)</dt><dd dir="ltr">${trace.location.lat.toFixed(6)}, ${trace.location.lng.toFixed(6)}</dd></div>
+      <div><dt>وقت الالتقاط الحي</dt><dd dir="ltr">${escapeHtml(trace.proof.capturedAtIso)}</dd></div>
+      <div><dt>البصمة المعيارية (SHA-256)</dt><dd dir="ltr">${escapeHtml(trace.proof.canonicalHash)}</dd></div>
+      <div><dt>بصمة المحتوى (SHA-256)</dt><dd dir="ltr">${escapeHtml(trace.proof.contentHash)}</dd></div>
       <div><dt>مصدر الالتقاط</dt><dd>live_sensor — لا يدعم الرفع من المعرض</dd></div>
     </dl>
     <p class="note">

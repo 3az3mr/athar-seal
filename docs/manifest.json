@@ -1,0 +1,20 @@
+{
+  "name": "أثَر مختوم — Athar Seal",
+  "short_name": "أثَر مختوم",
+  "description": "كل متر على الأرض له حقيقة مختومة ببصمة SHA-256 — لا تُنشأ ولا تُفتح إلا وأنت في نطاقها.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0B0F17",
+  "theme_color": "#F59E0B",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
